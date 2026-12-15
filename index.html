@@ -491,7 +491,7 @@
                     <div class="photo-slot"><img data-num="1" src="jpg.1.JPG" alt="Memory 1"><div class="photo-placeholder" style="display:none;">صورة 1</div></div>
                     <div class="photo-slot"><img data-num="2" src="jpg.2.JPG" alt="Memory 2"><div class="photo-placeholder" style="display:none;">صورة 2</div></div>
                     <div class="photo-slot"><img data-num="3" src="jpg.3.JPG" alt="Memory 3"><div class="photo-placeholder" style="display:none;">صورة 3</div></div>
-                    <div class="photo-slot"><img data-num="4" src="jpg.4.JPG" alt="Memory 4"><div class="photo-placeholder" style="display:none;">صورة 4</div></div>
+                    <div class="photo-slot"><img data-num="4" src="jpg.4.PNG" alt="Memory 4"><div class="photo-placeholder" style="display:none;">صورة 4</div></div>
                     <div class="photo-slot"><img data-num="5" src="jpg.5.JPG" alt="Memory 5"><div class="photo-placeholder" style="display:none;">صورة 5</div></div>
                     <div class="photo-slot"><img data-num="6" src="jpg.6.JPG" alt="Memory 6"><div class="photo-placeholder" style="display:none;">صورة 6</div></div>
                     <div class="photo-slot"><img data-num="7" src="jpg.7.JPG" alt="Memory 7"><div class="photo-placeholder" style="display:none;">صورة 7</div></div>
@@ -505,6 +505,8 @@
                 <h3 class="section-title gold-text">فيديو لينا 🎬🖤</h3>
                 <div class="video-wrapper">
                     <video id="celebration-video" controls playsinline preload="metadata">
+                        <source src="video.mp4.MOV" type="video/quicktime">
+                        <source src="video.mp4.MOV" type="video/mp4">
                         <source src="video.mp4" type="video/mp4">
                         المتصفح لا يدعم تشغيل الفيديو.
                     </video>
@@ -520,11 +522,11 @@
                 const n = img.getAttribute('data-num');
                 const candidates = [
                     `jpg.${n}.JPG`,
+                    `jpg.${n}.PNG`,
                     `jpg.${n}.jpg`,
+                    `jpg.${n}.png`,
                     `jpg.${n}.jpeg`,
                     `jpg.${n}.JPEG`,
-                    `jpg.${n}.png`,
-                    `jpg.${n}.PNG`,
                     `${n}.jpg`,
                     `${n}.JPG`,
                     `${n}.jpeg`,
