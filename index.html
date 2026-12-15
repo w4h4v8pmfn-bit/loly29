@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 29th Birthday Loly 🦇✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Cinzel:wght@600;800&display=swap" rel="stylesheet">
+    <style>
+        /* المتغيرات اللونية للثيم الأسود والذهبي الفخم */
+        :root {
+            --bg-black: #080808;
+            --card-black: #121212;
+            --gold-primary: #D4AF37;
+            --gold-light: #F9E076;
+            --gold-dark: #AA771C;
+            --text-cream: #F5F0E6;
+            --text-muted: #A39A88;
+        }
+
+        /* ضبط عام للصفحة والحواف */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-cream);
+            font-family: 'Cairo', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.15) 0%, transparent 60%),
+                radial-gradient(circle at 80% 80%, rgba(170, 119, 28, 0.08) 0%, transparent 50%);
+        }
+
+        /* تنسيق النصوص الذهبية والإنجليزية */
+        .gold-text {
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 50%, var(--gold-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+        }
+
+        .en-font {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+        }
+
+        /* إدارة الشاشات المختلفة للموقع */
+        .screen {
+            display: none;
+            min-height: 100vh;
+            padding: 24px 18px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* إطار صورة باتمان في الصفحة الأولى */
+        .batman-hero-frame {
+            width: 185px;
+            height: 185px;
+            margin: 0 auto 22px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-primary), var(--gold-dark));
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.45);
+            animation: float 3.5s ease-in-out infinite;
+            overflow: hidden;
+        }
+
+        .batman-hero-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            border-radius: 50%;
+            background: #0a0a0a;
+            display: block;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* بطاقة الترحيب الأولى */
+        .welcome-card {
+            background: linear-gradient(145deg, #141414, #0c0c0c);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 24px;
+            padding: 36px 25px;
+            max-width: 440px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), inset 0 0 25px rgba(212, 175, 55, 0.05);
+            position: relative;
+        }
+
+        .badge-29 {
+            display: inline-block;
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-light);
+            padding: 5px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-bottom: 14px;
+            background: rgba(212, 175, 55, 0.08);
+        }
+
+        .welcome-title {
+            font-size: 2.3rem;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .welcome-sub {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* الزر الذهبي الرئيسي */
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 55%, var(--gold-dark) 100%);
+            color: #080808;
+            border: none;
+            padding: 15px 24px;
+            font-size: 1.08rem;
+            font-weight: 800;
+            font-family: 'Cairo', sans-serif;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35);
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 330px;
+            line-height: 1.4;
+        }
+
+        .btn-gold:hover, .btn-gold:active {
+            transform: scale(1.03);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.55);
+        }
+
+        /* تنسيق شاشة الأسئلة */
+        .quiz-card {
+            background: var(--card-black);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 24px;
+            padding: 32px 22px;
+            max-width: 460px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #222;
+            border-radius: 10px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+            width: 16.6%;
+            transition: width 0.4s ease;
+        }
+
+        .q-counter {
+            color: var(--gold-primary);
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .q-text {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 26px;
+            color: var(--text-cream);
+            line-height: 1.5;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .option-btn {
+            background: #1A1A1A;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            color: var(--text-cream);
+            padding: 15px 20px;
+            border-radius: 16px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            font-family: 'Cairo', sans-serif;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .option-btn:hover, .option-btn:active {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: var(--gold-primary);
+            color: var(--gold-light);
+        }
+
+        /* نافذة البوب أب المخصصة للإجابات الخاطئة أو التنبيه */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-box {
+            background: #141414;
+            border: 2px solid var(--gold-primary);
+            border-radius: 24px;
+            padding: 28px 22px;
+            max-width: 360px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .modal-emoji {
+            font-size: 3.2rem;
+            margin-bottom: 12px;
+        }
+
+        .modal-img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 18px;
+            border: 2px solid var(--gold-primary);
+            margin: 0 auto 14px;
+            display: none;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+        }
+
+        .modal-msg {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--gold-light);
+            margin-bottom: 22px;
+            line-height: 1.5;
+        }
+
+        /* شاشة الاحتفال النهائية */
+        #celebration-screen {
+            justify-content: flex-start;
+            padding-top: 35px;
+            padding-bottom: 60px;
+        }
+
+        .celeb-container {
+            max-width: 650px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .celeb-header {
+            text-align: center;
+        }
+
+        .celeb-header h1 {
+            font-size: 2.1rem;
+            margin-bottom: 6px;
+        }
+
+        /* بطاقة الرسالة الطويلة */
+        .letter-card {
+            background: linear-gradient(160deg, #151515 0%, #0d0d0d 100%);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 24px;
+            padding: 28px 22px;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+        }
+
+        .letter-card::before {
+            content: "❝";
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 3rem;
+            color: rgba(212, 175, 55, 0.25);
+            font-family: serif;
+        }
+
+        .letter-text {
+            font-size: 1.08rem;
+            line-height: 2;
+            color: var(--text-cream);
+            white-space: pre-line;
+            text-align: right;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.45rem;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .section-title::before, .section-title::after {
+            content: "";
+            height: 1px;
+            width: 40px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+        }
+
+        /* شبكة معرض الـ 9 صور */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .photo-slot {
+            aspect-ratio: 3/4;
+            background: #141414;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+        }
+
+        .photo-slot:nth-child(9) {
+            grid-column: span 2;
+            aspect-ratio: 16/10;
+        }
+
+        .photo-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .photo-slot:hover img {
+            transform: scale(1.04);
+        }
+
+        .photo-placeholder {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            padding: 10px;
+        }
+
+        /* قسم الفيديو */
+        .video-wrapper {
+            background: #141414;
+            border: 2px solid var(--gold-primary);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.15);
+            position: relative;
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            max-height: 520px;
+            display: block;
+            background: #000;
+        }
+
+        /* كانفاس الاحتفال بالقصاصات الذهبية */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- الشاشة الأولى: الترحيب مع صورة باتمان -->
+    <section id="welcome-screen" class="screen active">
+        <div class="welcome-card">
+            <div class="batman-hero-frame">
+                <img src="batman.jpg"
+                     onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?auto=format&fit=crop&w=600&q=80';"
+                     alt="Batman">
+            </div>
+
+            <div class="badge-29 en-font">CHAPTER 29 • SPECIAL EDITION</div>
+            <h1 class="welcome-title gold-text en-font">HAPPY BIRTHDAY<br>LOLY</h1>
+            <p class="welcome-sub">
+                النهاردة مش يوم عادي.. النهاردة عيد ميلاد أحلى وأغلى إنسان في حياتي 🖤✨
+            </p>
+            <button class="btn-gold" onclick="handleWelcomeClick()">دوس هنا لو عاوز تعرف إيه اللي مستخبي</button>
+        </div>
+    </section>
+
+    <!-- الشاشة الثانية: الأسئلة الـ 6 -->
+    <section id="quiz-screen" class="screen">
+        <div class="quiz-card">
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <div id="q-counter" class="q-counter">سؤال 1 من 6</div>
+            <h2 id="q-text" class="q-text"></h2>
+            <div id="options-list" class="options-list"></div>
+        </div>
+    </section>
+
+    <!-- نافذة البوب أب للتنبيهات والإجابات غير الصحيحة -->
+    <div id="custom-modal" class="modal-overlay">
+        <div class="modal-box">
+            <img id="modal-img" class="modal-img" src="" alt="">
+            <div id="modal-emoji" class="modal-emoji">😏</div>
+            <div id="modal-msg" class="modal-msg"></div>
+            <button id="modal-btn" class="btn-gold" onclick="closeModal()">حاول تاني</button>
+        </div>
+    </div>
+
+    <!-- الشاشة الثالثة: الاحتفال والرسالة والصور والفيديو -->
+    <section id="celebration-screen" class="screen">
+        <div class="celeb-container">
+            <div class="celeb-header">
+                <div class="badge-29 en-font">29 YEARS OF GREATNESS</div>
+                <h1 class="gold-text">كل سنة وإنت طيب يا حبيبي 🖤</h1>
+            </div>
+
+            <!-- بطاقة الرسالة -->
+            <div class="letter-card">
+                <p class="letter-text">حبيبي سوا سوا أنا وانت سوااا سوااا هتعدي هوااا يا هوااا يااا هوااا🥰
+كل سنه وانت طيب يا اغلى واحلى حاجه في حياتي بحبك اوي اوي انت مش متخيل مدى غلاوتك عندي بزعل اوي لما بنبعد عن بعض أنا مش عاوزه حد يبقا معايا غيرك يا حبيبي نفسي افهمك ده أنا مش مهتمه ب اي حاجه غيرك نفسي اشوفك انجح واحد في الدنيا انت مش متخيل أنا هبقا فخوره بيك ازاي نفسي امشي اقول لكل الناس ده حبيبي وجوزي اللي مبحبش غيره ولا هو بيحب غيري واختارني أنا وبس❤️
+انت احسن واشطر واحد واكتر حد عنده طموح أنا شوفته في حياتي متمناش في حياتي حد غيرك يكون اب لعيالي وضهر وسند ليا يارب ان شاءالله تحقق كل اللي بتتمناه وكل اللي نفسك فيه قريب اوي اوي 
+احلى واحد يتم ال ٢٩ سنه كده كده والسنه الجايه باذن الله نكون بنحتفل واحنا بنجهز بيتنا
+بحبك اوي وربنا يحفظك ويحميك ليا من كل شر ومن كل حاجه وحشه واشوفك دايما مبسوط وفرحان♥️</p>
+            </div>
+
+            <!-- معرض الـ 9 صور -->
+            <div>
+                <h3 class="section-title gold-text">أحلى ذكرياتنا ✨</h3>
+                <div class="gallery-grid" id="gallery-grid">
+                    <div class="photo-slot"><img src="1.jpg" alt="Memory 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="photo-placeholder" style="display:none;">صورة 1<br>(1.jpg)</div></div>
+                    <div class="photo-slot"><img src="2.jpg" alt="Memory 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="photo-placeholder" style="display:none;">صورة 2<br>(2.jpg)</div></div>
+                    <div class="photo-slot"><img src="3.jpg" alt="Memory 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="photo-placeholder" style="display:none;">صورة 3<br>(3.jpg)</div></div>
+                    <div class="photo-slot"><img src="4.jpg" alt="Memory 4" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="photo-placeholder" style="display:none;">صورة 4<br>(4.jpg)</div></div>
+                    <div class="photo-slot"><img src="5.jpg" alt="Memory 5" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="photo-placeholder" style="display:none;">صورة 5<br>(5.jpg)</div></div>
+                    <div class="photo-slot"><img src="6.jpg" alt="Memory 6" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="photo-placeholder" style="display:none;">صورة 6<br>(6.jpg)</div></div>
+                    <div class="photo-slot"><img src="7.jpg" alt="Memory 7" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="photo-placeholder" style="display:none;">صورة 7<br>(7.jpg)</div></div>
+                    <div class="photo-slot"><img src="8.jpg" alt="Memory 8" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="photo-placeholder" style="display:none;">صورة 8<br>(8.jpg)</div></div>
+                    <div class="photo-slot"><img src="9.jpg" alt="Memory 9" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="photo-placeholder" style="display:none;">صورة 9<br>(9.jpg)</div></div>
+                </div>
+            </div>
+
+            <!-- قسم الفيديو -->
+            <div>
+                <h3 class="section-title gold-text">فيديو لينا 🎬🖤</h3>
+                <div class="video-wrapper">
+                    <video controls playsinline preload="metadata" poster="1.jpg">
+                        <source src="video.mp4" type="video/mp4">
+                        المتصفح لا يدعم تشغيل الفيديو.
+                    </video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // مصفوفة الأسئلة الـ 6 وخياراتها والرسائل الخاصة بكل إجابة
+        const questions = [
+            {
+                q: "أحلى باتمان في الدنيا هيكمل كام سنة النهاردة؟ 🦇🎂",
+                options: ["25 سنة", "29 سنة", "30 سنة"],
+                correct: "29 سنة",
+                wrongPopup: "إنت ناسي عمرك ولا إيه؟ ركز 😂",
+                wrongEmoji: "🤨"
+            },
+            {
+                q: "مين أكتر حد بتحبه؟ 🤔❤️",
+                options: ["ميسي", "ورق العنب", "أنا"],
+                correct: "أنا",
+                customWrong: {
+                    "ميسي": {
+                        msg: "انت عبيط ياسطا دي مريومة 😂",
+                        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg/440px-Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg",
+                        emoji: "⚽😂"
+                    },
+                    "ورق العنب": {
+                        msg: "بس مريم أطعم 😉",
+                        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Sarma_grape_leaves.jpg/640px-Sarma_grape_leaves.jpg",
+                        emoji: "🍃😉"
+                    }
+                }
+            },
+            {
+                q: "مين أكتر إنسانة بتحبك وبتتمنالك الخير في الدنيا كلها؟ ❤️",
+                options: ["مفيش غيرها حبيبتك طبعاً", "باتمان", "الجوكر"],
+                correct: "مفيش غيرها حبيبتك طبعاً",
+                wrongPopup: "هتغلط في دي كمان؟ طب اختار صح 😒",
+                wrongEmoji: "🙄"
+            },
+            {
+                q: "إحنا الاتنين مع بعض هنعدي أي حاجة إزاي؟ 🥰",
+                options: ["كل واحد لوحده", "سوا سوا هتعدي هوا", "بالعافية"],
+                correct: "سوا سوا هتعدي هوا",
+                wrongPopup: "لأ ركز في الأغنية بتاعتنا! 🎶",
+                wrongEmoji: "😜"
+            },
+            {
+                q: "أول مرة شوفتني فيها كنت لابسة لون إيه؟ 👀",
+                options: ["أسود", "بني", "نبيتي"],
+                correct: "بني",
+                wrongPopup: "يومك مش فااايت 😒🔪",
+                wrongEmoji: "😤"
+            },
+            {
+                q: "إيه المرطب اللي اديتهولك كان بـ إيه؟ 🍓",
+                options: ["جوز هند", "فراولة", "فانيليا"],
+                correct: "فراولة",
+                wrongPopup: "كنت عارفة انك مش بتحبني 🥺💔",
+                wrongEmoji: "😢"
+            }
+        ];
+
+        // متغيرات حالة التطبيق
+        let welcomeClickedOnce = false;
+        let currentQ = 0;
+
+        // التعامل مع الضغط على زر الترحيب الأول والثاني
+        function handleWelcomeClick() {
+            try {
+                if (!welcomeClickedOnce) {
+                    welcomeClickedOnce = true;
+                    openModal("😏", "مممم للدرجادي مستعجل طب دوس تاني", "ماشي", null);
+                } else {
+                    startQuiz();
+                }
+            } catch (error) {
+                console.error("Error in handleWelcomeClick:", error);
+            }
+        }
+
+        // فتح نافذة البوب أب وعرض الصورة أو الإيموجي المناسب
+        function openModal(emoji, msg, btnText, imgUrl) {
+            try {
+                const imgEl = document.getElementById('modal-img');
+                const emojiEl = document.getElementById('modal-emoji');
+
+                if (imgUrl) {
+                    imgEl.src = imgUrl;
+                    imgEl.style.display = 'block';
+                    imgEl.onerror = function() {
+                        this.style.display = 'none';
+                        emojiEl.style.display = 'block';
+                    };
+                    emojiEl.style.display = 'none';
+                } else {
+                    imgEl.style.display = 'none';
+                    emojiEl.style.display = 'block';
+                }
+
+                emojiEl.innerText = emoji;
+                document.getElementById('modal-msg').innerText = msg;
+                document.getElementById('modal-btn').innerText = btnText;
+                document.getElementById('custom-modal').classList.add('show');
+            } catch (error) {
+                console.error("Error opening modal:", error);
+            }
+        }
+
+        // إغلاق نافذة البوب أب
+        function closeModal() {
+            document.getElementById('custom-modal').classList.remove('show');
+        }
+
+        // الانتقال بين الشاشات المختلفة
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById(id);
+            if (target) {
+                target.classList.add('active');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // بدء الأسئلة من السؤال الأول
+        function startQuiz() {
+            currentQ = 0;
+            renderQuestion();
+            showScreen('quiz-screen');
+        }
+
+        // عرض السؤال الحالي واختياراته وتحديث شريط التقدم
+        function renderQuestion() {
+            try {
+                const data = questions[currentQ];
+                document.getElementById('q-counter').innerText = `سؤال ${currentQ + 1} من ${questions.length}`;
+                document.getElementById('progress-fill').style.width = `${((currentQ + 1) / questions.length) * 100}%`;
+                document.getElementById('q-text').innerText = data.q;
+
+                const list = document.getElementById('options-list');
+                list.innerHTML = '';
+
+                data.options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.innerText = opt;
+                    btn.onclick = () => checkAnswer(opt);
+                    list.appendChild(btn);
+                });
+            } catch (error) {
+                console.error("Error rendering question:", error);
+            }
+        }
+
+        // التحقق من الإجابة المختارة والانتقال أو إظهار البوب أب
+        function checkAnswer(selected) {
+            try {
+                const data = questions[currentQ];
+                if (selected === data.correct) {
+                    currentQ++;
+                    if (currentQ < questions.length) {
+                        renderQuestion();
+                    } else {
+                        showScreen('celebration-screen');
+                        launchGoldConfetti();
+                    }
+                } else {
+                    if (data.customWrong && data.customWrong[selected]) {
+                        const cw = data.customWrong[selected];
+                        openModal(cw.emoji, cw.msg, "حاول تاني", cw.img);
+                    } else {
+                        openModal(data.wrongEmoji, data.wrongPopup, "حاول تاني", null);
+                    }
+                }
+            } catch (error) {
+                console.error("Error checking answer:", error);
+            }
+        }
+
+        // تشغيل تأثير القصاصات الذهبية عند الوصول لصفحة الاحتفال
+        function launchGoldConfetti() {
+            try {
+                const canvas = document.getElementById('confetti-canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+
+                const colors = ['#D4AF37', '#F9E076', '#AA771C', '#FFFFFF'];
+                const pieces = Array.from({ length: 90 }, () => ({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    r: Math.random() * 6 + 3,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speed: Math.random() * 3 + 2,
+                    angle: Math.random() * 360
+                }));
+
+                let frame = 0;
+                function draw() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    pieces.forEach(p => {
+                        ctx.fillStyle = p.color;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                        ctx.fill();
+                        p.y += p.speed;
+                        p.x += Math.sin(p.angle) * 1.2;
+                        p.angle += 0.05;
+                    });
+                    frame++;
+                    if (frame < 260) {
+                        requestAnimationFrame(draw);
+                    } else {
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    }
+                }
+                draw();
+            } catch (error) {
+                console.error("Error launching confetti:", error);
+            }
+        }
+    </script>
+</body>
+</html>
