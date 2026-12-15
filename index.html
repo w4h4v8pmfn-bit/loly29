@@ -488,15 +488,15 @@
             <div>
                 <h3 class="section-title gold-text">أحلى ذكرياتنا ✨</h3>
                 <div class="gallery-grid" id="gallery-grid">
-                    <div class="photo-slot"><img src="1.jpg" alt="Memory 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="photo-placeholder" style="display:none;">صورة 1<br>(1.jpg)</div></div>
-                    <div class="photo-slot"><img src="2.jpg" alt="Memory 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="photo-placeholder" style="display:none;">صورة 2<br>(2.jpg)</div></div>
-                    <div class="photo-slot"><img src="3.jpg" alt="Memory 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="photo-placeholder" style="display:none;">صورة 3<br>(3.jpg)</div></div>
-                    <div class="photo-slot"><img src="4.jpg" alt="Memory 4" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="photo-placeholder" style="display:none;">صورة 4<br>(4.jpg)</div></div>
-                    <div class="photo-slot"><img src="5.jpg" alt="Memory 5" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="photo-placeholder" style="display:none;">صورة 5<br>(5.jpg)</div></div>
-                    <div class="photo-slot"><img src="6.jpg" alt="Memory 6" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="photo-placeholder" style="display:none;">صورة 6<br>(6.jpg)</div></div>
-                    <div class="photo-slot"><img src="7.jpg" alt="Memory 7" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="photo-placeholder" style="display:none;">صورة 7<br>(7.jpg)</div></div>
-                    <div class="photo-slot"><img src="8.jpg" alt="Memory 8" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="photo-placeholder" style="display:none;">صورة 8<br>(8.jpg)</div></div>
-                    <div class="photo-slot"><img src="9.jpg" alt="Memory 9" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="photo-placeholder" style="display:none;">صورة 9<br>(9.jpg)</div></div>
+                    <div class="photo-slot"><img data-num="1" src="jpg.1.JPG" alt="Memory 1"><div class="photo-placeholder" style="display:none;">صورة 1</div></div>
+                    <div class="photo-slot"><img data-num="2" src="jpg.2.JPG" alt="Memory 2"><div class="photo-placeholder" style="display:none;">صورة 2</div></div>
+                    <div class="photo-slot"><img data-num="3" src="jpg.3.JPG" alt="Memory 3"><div class="photo-placeholder" style="display:none;">صورة 3</div></div>
+                    <div class="photo-slot"><img data-num="4" src="jpg.4.JPG" alt="Memory 4"><div class="photo-placeholder" style="display:none;">صورة 4</div></div>
+                    <div class="photo-slot"><img data-num="5" src="jpg.5.JPG" alt="Memory 5"><div class="photo-placeholder" style="display:none;">صورة 5</div></div>
+                    <div class="photo-slot"><img data-num="6" src="jpg.6.JPG" alt="Memory 6"><div class="photo-placeholder" style="display:none;">صورة 6</div></div>
+                    <div class="photo-slot"><img data-num="7" src="jpg.7.JPG" alt="Memory 7"><div class="photo-placeholder" style="display:none;">صورة 7</div></div>
+                    <div class="photo-slot"><img data-num="8" src="jpg.8.JPG" alt="Memory 8"><div class="photo-placeholder" style="display:none;">صورة 8</div></div>
+                    <div class="photo-slot"><img data-num="9" src="jpg.9.JPG" alt="Memory 9"><div class="photo-placeholder" style="display:none;">صورة 9</div></div>
                 </div>
             </div>
 
@@ -504,7 +504,7 @@
             <div>
                 <h3 class="section-title gold-text">فيديو لينا 🎬🖤</h3>
                 <div class="video-wrapper">
-                    <video controls playsinline preload="metadata" poster="1.jpg">
+                    <video id="celebration-video" controls playsinline preload="metadata">
                         <source src="video.mp4" type="video/mp4">
                         المتصفح لا يدعم تشغيل الفيديو.
                     </video>
@@ -514,6 +514,42 @@
     </section>
 
     <script>
+        // تجربة صيغ متعددة تلقائياً لكل صورة لضمان ظهورها مهما كان اسمها أو امتدادها
+        function initSmartImages() {
+            document.querySelectorAll('.photo-slot img[data-num]').forEach(img => {
+                const n = img.getAttribute('data-num');
+                const candidates = [
+                    `jpg.${n}.JPG`,
+                    `jpg.${n}.jpg`,
+                    `jpg.${n}.jpeg`,
+                    `jpg.${n}.JPEG`,
+                    `jpg.${n}.png`,
+                    `jpg.${n}.PNG`,
+                    `${n}.jpg`,
+                    `${n}.JPG`,
+                    `${n}.jpeg`,
+                    `${n}.JPEG`,
+                    `${n}.png`,
+                    `${n}.PNG`
+                ];
+                let idx = 0;
+
+                function tryNext() {
+                    if (idx < candidates.length) {
+                        img.src = candidates[idx++];
+                    } else {
+                        img.style.display = 'none';
+                        if (img.nextElementSibling) {
+                            img.nextElementSibling.style.display = 'block';
+                        }
+                    }
+                }
+
+                img.onerror = tryNext;
+                img.src = candidates[idx++];
+            });
+        }
+
         // مصفوفة الأسئلة الـ 6 وخياراتها والرسائل الخاصة بكل إجابة
         const questions = [
             {
@@ -728,6 +764,8 @@
                 console.error("Error launching confetti:", error);
             }
         }
+
+        initSmartImages();
     </script>
 </body>
 </html>
